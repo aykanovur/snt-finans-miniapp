@@ -152,9 +152,8 @@ function sntMarketCard(item,label,symbol,unit,gold=false,change=true){
 async function sntLoadMarket(){
  const status=document.getElementById('marketStatus'),updated=document.getElementById('marketUpdated'),error=document.getElementById('marketError');
  try{
-  const response=await fetch(SNT_MARKET_URL,{cache:'no-store'});
-  if(!response.ok)throw new Error('Piyasa servisi yanıt vermedi ('+response.status+').');
-  const data=await response.json(),market=data.market||{};
+  const data=await sntJsonp({api:'market'});
+  const market=data.market||{};
   if(!['live','quiet'].includes(market.status))throw new Error('Piyasa verisi şu anda güncel değil.');
   const currencies=market.currencies||[],metals=market.gold_silver||[];
   const usd=sntMarketFind(currencies,'USD',['usd','abd doları']);
@@ -184,12 +183,12 @@ async function sntLoadMarket(){
   error.style.display=gold22?'none':'block';
  }catch(e){
   status.textContent='● Bağlantı yok';status.style.color='#ff9bad';
-  error.textContent=e.message+' Fiyatları daha sonra tekrar dene.';error.style.display='block';
+  error.textContent=(e.message||'Piyasa verileri alınamadı.')+' Fiyatları daha sonra tekrar dene.';error.style.display='block';
   updated.textContent='Fiyatlar doğrulanamadı';
  }
 }
 
-document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('date');if(d)d.value=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});sntLoad('month');sntLoadCustomers();sntAddRow();sntLoadMarket();setInterval(sntLoadMarket,60000);});
+document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('date');if(d)d.value=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});sntLoad('month');sntLoadCustomers();sntLoadMarket();sntAddRow();sntLoadMarket();setInterval(sntLoadMarket,60000);});
 
 </script>
 </body></html>

@@ -18,6 +18,33 @@
 .entry-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px;padding:4px;border:1px solid #28314d;border-radius:15px;background:#080e1c}.mode-btn{border:0;border-radius:11px;padding:11px 8px;background:transparent;color:#aab7cf;font-weight:700;font-size:12px}.mode-btn.active{background:linear-gradient(110deg,#075247,#21183e);color:#cafff1;box-shadow:inset 0 0 0 1px #19f5bd55,0 0 15px #19f5bd20}.smart-field{margin-top:0}.smart-input-row input{height:52px;font-size:14px}.smart-input-row .voice-btn{flex-basis:54px;font-size:22px}.detected-card{margin:14px 0 8px;padding:13px;border:1px solid #28314d;border-radius:14px;background:#080e1c;color:#eaf5ff}.detected-card b{display:block;font-size:12px}.detected-card small{display:block;margin-top:5px;color:#929bb7;font-size:10px;line-height:1.5}.detected-card.ready{border-color:#168e78;background:linear-gradient(120deg,#063b35aa,#11172b)}.detected-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.detected-chips span{font-size:10px;padding:5px 8px;border-radius:999px;background:#14253a;color:#c7fff0;border:1px solid #1b6258}.details-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border:0;background:transparent;color:#aebbd3;font-size:11px;text-align:left}.manual-fields{display:none;border-top:1px solid #28314d;margin-top:10px;padding-top:6px}.manual-fields.show{display:block}.smart-date-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;color:#a6b0ca;font-size:11px}.smart-date-row input{max-width:160px;border:1px solid #303957;background:#080e1c;color:var(--text);border-radius:11px;padding:9px;font-size:12px}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Piyasa kartları */
+.market-board{margin:20px 0 22px;padding:15px;border:1px solid #33405f;border-radius:22px;background:linear-gradient(145deg,#111b2d 0%,#0b1120 58%,#17132b 100%);box-shadow:0 12px 30px #0005,inset 0 1px #ffffff0b;position:relative;overflow:hidden}
+.market-board:before{content:"";position:absolute;right:-60px;top:-90px;width:190px;height:160px;border-radius:50%;background:#19f5bd22;filter:blur(38px);pointer-events:none}
+.market-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:relative}
+.market-head h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
+.market-head p{font-size:10px;color:var(--muted);margin:0}
+.market-live{font-size:9px;color:#9effe7;border:1px solid #167c6c;background:#063b35;border-radius:99px;padding:5px 8px;white-space:nowrap}
+.market-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.market-refresh{border:1px solid #286d67;background:linear-gradient(120deg,#073f3a,#17213a);color:#bafff0;border-radius:99px;padding:6px 9px;font-size:9px;font-weight:750;white-space:nowrap;cursor:pointer}.market-refresh:disabled{opacity:.55;cursor:wait}.market-refresh:active{transform:scale(.96)}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;position:relative}
+.market-card{min-width:0;padding:11px 9px;border-radius:15px;border:1px solid #293653;background:linear-gradient(145deg,#121d30,#0a1020);box-shadow:inset 0 1px #ffffff08}
+.market-card.gold{border-color:#695633;background:linear-gradient(145deg,#282316,#111525)}
+.market-name{display:flex;align-items:center;gap:5px;color:#aebbd1;font-size:10px;font-weight:700;white-space:nowrap}
+.market-symbol{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:7px;background:#153047;color:#9eeaff;font-size:9px;font-weight:900}
+.market-card.gold .market-symbol{background:#45371d;color:#f4d47b}
+.market-sell{font-size:15px;font-weight:800;letter-spacing:-.45px;margin-top:9px;white-space:nowrap}
+.market-unit{font-size:9px;color:#8995b1;margin-top:2px}
+.market-buy{font-size:9px;color:#aab7cc;margin-top:7px;white-space:nowrap}
+.market-buy b{color:#d5e2f5;font-weight:650}
+.market-change{font-size:9px;margin-top:5px;color:#9effd8}
+.market-change.down{color:#ff8ba3}
+.market-subhead{font-size:10px;color:#9daac3;letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 0;position:relative}
+.market-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;font-size:9px;color:#8793ad;position:relative}
+.market-meta a{color:#9beedb;text-decoration:none;border-bottom:1px dotted #4b9e8d}
+.market-error{font-size:10px;color:#ffb4c2;margin-top:10px;display:none}
+@media(max-width:360px){.market-grid{gap:6px}.market-card{padding:9px 7px}.market-sell{font-size:13px}.market-name{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -28,6 +55,23 @@
 <div class="eyebrow" id="dashboardEyebrow">Genel bakış</div><h1>Finansal durumun</h1>
 <div class="period" id="periodPicker"><button type="button" class="pill" data-period="month" onclick="setPeriod('month')">Bu ay</button><button type="button" class="pill" data-period="week" onclick="setPeriod('week')">Bu hafta</button><button type="button" class="pill" data-period="year" onclick="setPeriod('year')">Bu yıl</button></div>
 <div class="balance"><div class="balance-head"><span>TRY net bakiye</span><span>₺ TRY⌄</span></div><div class="balance-amount" id="netBalance">Bağlantı bekleniyor</div><div class="balance-foot"><div class="mini-stat">TOPLAM GELİR<b id="incomeTotal">—</b></div><div class="mini-stat out">TOPLAM GİDER<b id="expenseTotal">—</b></div></div></div>
+
+<div class="market-board" id="marketBoard">
+ <div class="market-head"><div><h2>Döviz &amp; Altın Piyasası</h2><p>Serbest piyasa · Alış / satış fiyatları</p></div><div class="market-controls"><span class="market-live" id="marketStatus">● Veriler yükleniyor</span><button type="button" class="market-refresh" id="marketRefreshBtn" onclick="sntLoadMarket(true)" aria-label="Piyasa verilerini yenile">↻ Yenile</button></div></div>
+ <div class="market-grid" id="fxMarketGrid">
+  <div class="market-card"><div class="market-name"><span class="market-symbol">$</span> ABD Doları</div><div class="market-sell">—</div><div class="market-unit">TRY / 1 USD</div><div class="market-buy">Alış: —</div></div>
+  <div class="market-card"><div class="market-name"><span class="market-symbol">€</span> Euro</div><div class="market-sell">—</div><div class="market-unit">TRY / 1 EUR</div><div class="market-buy">Alış: —</div></div>
+  <div class="market-card"><div class="market-name"><span class="market-symbol">£</span> Sterlin</div><div class="market-sell">—</div><div class="market-unit">TRY / 1 GBP</div><div class="market-buy">Alış: —</div></div>
+ </div>
+ <div class="market-subhead">Gram altın · TL / gram</div>
+ <div class="market-grid" id="goldMarketGrid">
+  <div class="market-card gold"><div class="market-name"><span class="market-symbol">24K</span> 24 Ayar</div><div class="market-sell">—</div><div class="market-unit">Satış fiyatı</div><div class="market-buy">Alış: —</div></div>
+  <div class="market-card gold"><div class="market-name"><span class="market-symbol">22K</span> 22 Ayar</div><div class="market-sell">—</div><div class="market-unit">Satış fiyatı</div><div class="market-buy">Alış: —</div></div>
+ </div>
+ <div class="market-meta"><span id="marketUpdated">Güncelleme bekleniyor</span><a href="https://turkishlirarates.com/" target="_blank" rel="noopener">Kaynak: TurkishLiraRates</a></div>
+ <div class="market-error" id="marketError"></div>
+</div>
+
 <div class="section-head"><h2 id="summaryTitle">Dönem özeti</h2><span class="subtle" id="summaryRange">Canlı veriler</span></div>
 <div class="stats"><div class="stat"><div class="stat-top"><span>Gelir</span><span class="stat-icon">↗</span></div><b id="incomeCard">—</b><small>Gerçekleşen tahsilat</small></div><div class="stat expense"><div class="stat-top"><span>Gider</span><span class="stat-icon">↘</span></div><b id="expenseCard">—</b><small>Gerçekleşen ödeme</small></div><div class="stat"><div class="stat-top"><span>Bekleyen tahsilat</span><span class="stat-icon">◷</span></div><b>Veriler yüklenecek</b><small>Canlı alacak kayıtları</small></div><div class="stat expense"><div class="stat-top"><span>Bekleyen ödeme</span><span class="stat-icon">⌛</span></div><b>Veriler yüklenecek</b><small>Canlı borç kayıtları</small></div></div>
 <div class="section-head"><h2>Hızlı işlem</h2><span class="subtle">Yeni kayıt oluştur</span></div><div class="quick"><button class="action" onclick="openScreen('add');setType('Gelir')"><span class="plus">＋</span>Gelir ekle</button><button class="action red" onclick="openScreen('add');setType('Gider')"><span class="plus">−</span>Gider ekle</button></div>
@@ -81,7 +125,7 @@ function sntAutoClassifySpeech(){
  ];let category='Diğer';for(const [name,keys] of categories){if(keys.some(k=>t.includes(k))){category=name;break;}}
  if(type)setType(type);if(amount!==null)document.getElementById('amount').value=String(amount).replace('.',',');
  const cat=document.getElementById('category');if([...cat.options].some(o=>o.text===category))cat.value=category;
- const hint=document.getElementById('smartParseHint');const detected=[];if(type)detected.push(type);if(amount!==null)detected.push(new Intl.NumberFormat('tr-TR').format(amount)+' TL');if(category!=='Diğer')detected.push(category);if(amount!==null||type||category!=='Diğer'){hint.classList.add('ready');hint.innerHTML='<b>İşlem taslağı hazır</b><div class="detected-chips">'+detected.map(x=>'<span>'+x.replace(/[&<>"']/g,'')+'</span>').join('')+'</div><small>Kaydetmeden önce kontrol et. Ayrıntıları açarak alanları değiştirebilirsin.</small>';}else{hint.classList.remove('ready');hint.innerHTML='<b>İşlem tam algılanamadı</b><small>Tutarı, işlem türünü veya kategoriyi Manuel giriş bölümünden tamamlayabilirsin.</small>'; }
+ const hint=document.getElementById('smartParseHint');const detected=[];if(type)detected.push(['İşlem türü',type]);if(amount!==null)detected.push(['Tutar',new Intl.NumberFormat('tr-TR').format(amount)+' TL']);if(category!=='Diğer')detected.push(['Kategori',category]);if(amount!==null||type||category!=='Diğer'){hint.classList.add('ready');hint.innerHTML='<b>İşlem taslağı hazır</b><div class="detected-chips">'+detected.map(([label,value])=>'<span><strong>'+label+':</strong> '+String(value).replace(/[&<>"']/g,'')+'</span>').join('')+'</div><small>Kaydetmeden önce kontrol et. Ayrıntıları açarak alanları değiştirebilirsin.</small>'; }else{hint.classList.remove('ready');hint.innerHTML='<b>İşlem tam algılanamadı</b><small>Tutarı, işlem türünü veya kategoriyi Manuel giriş bölümünden tamamlayabilirsin.</small>'; }
 }
 function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
 
@@ -93,7 +137,69 @@ function sntTxNode(r){const plus=String(r.type).toLocaleLowerCase('tr-TR').inclu
 function sntRender(data){const sums=data.totals||{};const p=data.period||{};const names={day:'Bugün',week:'Bu hafta',month:'Bu ay',year:'Bu yıl'};document.getElementById('dashboardEyebrow').textContent='Genel bakış · '+(names[sntCurrentPeriod]||'Dönem');document.getElementById('summaryTitle').textContent=(names[sntCurrentPeriod]||'Dönem')+' özeti';document.getElementById('summaryRange').textContent=(p.start||'')+' – '+(p.end||'');const trySum=sums.TRY||{income:0,expense:0};const lifeTry=(data.lifetimeTotals||{}).TRY||{income:0,expense:0};const income=trySum.income||0,expense=trySum.expense||0;document.getElementById('netBalance').textContent=sntMoney((lifeTry.income||0)-(lifeTry.expense||0),'TRY');document.getElementById('incomeTotal').textContent='+ '+sntMoney(income,'TRY');document.getElementById('expenseTotal').textContent='− '+sntMoney(expense,'TRY');document.getElementById('incomeCard').textContent=sntMoney(income,'TRY');document.getElementById('expenseCard').textContent=sntMoney(expense,'TRY');sntTransactions=data.transactions||[];const recent=document.getElementById('recent'),history=document.getElementById('historyList');recent.innerHTML='';history.innerHTML='';if(!(data.transactions||[]).length){recent.innerHTML='<div class="empty">Henüz kayıt bulunmuyor.</div>';history.innerHTML='<div class="empty">Henüz kayıt bulunmuyor.</div>';}else{data.transactions.forEach(r=>{recent.appendChild(sntTxNode(r));history.appendChild(sntTxNode(r));});}const receivables=data.receivables||[],payables=data.payables||[];const debtPanels=document.querySelectorAll('#debts .panel');if(debtPanels.length>=2){debtPanels[0].innerHTML='';receivables.forEach(r=>{const d=document.createElement('div');d.className='pending';d.innerHTML='<span></span><b></b>';d.querySelector('span').textContent=(r.person||'Alacak')+' · '+(r.description||'');d.querySelector('b').textContent=sntMoney(r.remaining,r.currency);debtPanels[0].appendChild(d);});if(!receivables.length)debtPanels[0].textContent='Bekleyen alacak bulunmuyor.';debtPanels[1].innerHTML='';payables.forEach(r=>{const d=document.createElement('div');d.className='pending';d.innerHTML='<span></span><b></b>';d.querySelector('span').textContent=(r.person||'Borç')+' · '+(r.description||'');d.querySelector('b').textContent=sntMoney(r.remaining,r.currency);debtPanels[1].appendChild(d);});if(!payables.length)debtPanels[1].textContent='Bekleyen borç bulunmuyor.';}}
 async function sntLoad(period){if(!(window.Telegram&&window.Telegram.WebApp)){toast('Telegram Mini App bağlantısı bulunamadı. Telegram botunun Mini App düğmesinden aç.');document.getElementById('netBalance').textContent='Telegram bağlantısı yok';return;}const app=window.Telegram.WebApp;try{app.ready();app.expand();}catch(e){}sntInitData=String(app.initData||'');if(!sntInitData){toast('Telegram oturum bilgisi gelmedi. Botun Telegram Mini App başlatma bağlantısını kontrol et.');document.getElementById('netBalance').textContent='Telegram oturumu yok';return;}const btn=document.querySelector('#add .primary');if(btn){btn.disabled=true;btn.textContent='Bağlantı kuruluyor…';}try{const data=await sntJsonp({api:'dashboard',initData:sntInitData,period:period||sntCurrentPeriod});if(btn){btn.disabled=false;btn.textContent='Google Sheets’e kaydet';}sntRender(data);document.getElementById('netBalance').dataset.connected='true';}catch(e){if(btn){btn.disabled=false;btn.textContent='Google Sheets’e kaydet';}toast(e.message||'Sunucu doğrulaması başarısız');document.getElementById('netBalance').textContent='Bağlantı başarısız';}}
 async function saveTransaction(){if(!sntInitData){toast('Önce Telegram içinden açıp doğrula');return;}const amount=document.getElementById('amount').value;const currency=document.getElementById('currency').value.slice(0,3);const payload={type:currentType,amount,currency,category:document.getElementById('category').value,description:document.getElementById('description').value,date:document.getElementById('date').value,status:document.getElementById('status').value};const btn=document.querySelector('#add .primary');btn.disabled=true;btn.textContent='Kaydediliyor…';try{const res=await sntJsonp({api:'save',initData:sntInitData,payload:JSON.stringify(payload)});btn.disabled=false;btn.textContent='Google Sheets’e kaydet';document.getElementById('amount').value='';document.getElementById('description').value='';toast(res.message||'Kaydedildi');await sntLoad(sntCurrentPeriod);openScreen('history');}catch(e){btn.disabled=false;btn.textContent='Google Sheets’e kaydet';toast(e.message||'Kayıt başarısız');}}
-document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('date');if(d)d.value=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});const mirror=document.getElementById('dateSmartMirror');if(mirror&&d)mirror.value=d.value;const desc=document.getElementById('description');if(desc)desc.addEventListener('input',sntAutoClassifySpeech);setEntryMode('smart');sntLoad('month');});
+
+const SNT_MARKET_URL='https://turkishlirarates.com/data/v1/rates.json';
+const sntMarketFmt=n=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n));
+function sntMarketFind(list,code,words=[]){
+ if(!Array.isArray(list))return null;
+ const exact=list.find(x=>String(x.code||'').toUpperCase()===code);
+ if(exact)return exact;
+ return list.find(x=>{const c=String(x.code||'').toUpperCase(),name=String(x.name?.tr||x.name||'').toLocaleLowerCase('tr-TR');return words.some(w=>c.includes(w)||name.includes(w.toLocaleLowerCase('tr-TR')));})||null;
+}
+function sntMarketCard(item,label,symbol,unit,gold=false,change=true){
+ const buy=Number(item?.buy),sell=Number(item?.sell);
+ if(!Number.isFinite(buy)||!Number.isFinite(sell))return `<div class="market-card ${gold?'gold':''}"><div class="market-name"><span class="market-symbol">${symbol}</span>${label}</div><div class="market-sell">Veri yok</div><div class="market-unit">${unit}</div><div class="market-buy">Fiyat alınamadı</div></div>`;
+ const delta=Number(item.change_24h);
+ const changeHtml=change&&Number.isFinite(delta)?`<div class="market-change ${delta<0?'down':''}">${delta>0?'▲':delta<0?'▼':'•'} ${Math.abs(delta*100).toLocaleString('tr-TR',{maximumFractionDigits:2})}% · 24 sa</div>`:'';
+ return `<div class="market-card ${gold?'gold':''}"><div class="market-name"><span class="market-symbol">${symbol}</span>${label}</div><div class="market-sell">${sntMarketFmt(sell)} ₺</div><div class="market-unit">${unit}</div><div class="market-buy">Alış: <b>${sntMarketFmt(buy)} ₺</b></div>${changeHtml}</div>`;
+}
+let sntMarketLoading=false;
+async function sntLoadMarket(manual=false){
+ if(sntMarketLoading)return;
+ sntMarketLoading=true;
+ const status=document.getElementById('marketStatus'),updated=document.getElementById('marketUpdated'),error=document.getElementById('marketError'),refresh=document.getElementById('marketRefreshBtn');
+ if(refresh){refresh.disabled=true;refresh.textContent='↻ Güncelleniyor';}
+ try{
+  const response=await fetch(SNT_MARKET_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('Piyasa servisi yanıt vermedi ('+response.status+').');
+  const data=await response.json(),market=data.market||{};
+  if(!['live','quiet'].includes(market.status))throw new Error('Piyasa verisi şu anda güncel değil.');
+  const currencies=market.currencies||[],metals=market.gold_silver||[];
+  const usd=sntMarketFind(currencies,'USD',['usd','abd doları']);
+  const eur=sntMarketFind(currencies,'EUR',['eur','euro']);
+  const gbp=sntMarketFind(currencies,'GBP',['gbp','sterlin','pound']);
+  const gold24=sntMarketFind(metals,'XAU_GRAM',['gram altın']);
+  const gold22=sntMarketFind(metals,'XAU_GRAM_22K',['22 ayar','22k']);
+  document.getElementById('fxMarketGrid').innerHTML=[
+   sntMarketCard(usd,'ABD Doları','$','TRY / 1 USD',false),
+   sntMarketCard(eur,'Euro','€','TRY / 1 EUR',false),
+   sntMarketCard(gbp,'Sterlin','£','TRY / 1 GBP',false)
+  ].join('');
+  let gold22Item=gold22,gold22Label='22 Ayar';
+  if(!gold22Item&&gold24&&Number.isFinite(Number(gold24.buy))&&Number.isFinite(Number(gold24.sell))){
+   gold22Item={buy:Number(gold24.buy)*22/24,sell:Number(gold24.sell)*22/24};
+   gold22Label='22 Ayar*';
+  }
+  document.getElementById('goldMarketGrid').innerHTML=[
+   sntMarketCard(gold24,'24 Ayar','24K','TL / gram',true,false),
+   sntMarketCard(gold22Item,gold22Label,'22K','TL / gram',true,false)
+  ].join('');
+  const stamp=market.updated||market.checked||data.generated;
+  updated.textContent='Son güncelleme: '+(stamp?new Date(stamp).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}):'—')+(gold22?'':' · 22 ayar yaklaşık hesap*');
+  status.textContent=market.status==='live'?'● Canlı piyasa':'● Son veri';
+  status.style.color=market.status==='live'?'#9effe7':'#f4d47b';
+  error.textContent=gold22?'':'* 22 ayar fiyatı, ayrı piyasa verisi bulunamazsa 24 ayar fiyatından saflık oranıyla yaklaşık hesaplanır.';
+  error.style.display=gold22?'none':'block';
+ }catch(e){
+  status.textContent='● Bağlantı yok';status.style.color='#ff9bad';
+  error.textContent=e.message+' Fiyatları daha sonra tekrar dene.';error.style.display='block';
+  updated.textContent='Fiyatlar doğrulanamadı';
+ }finally{
+  sntMarketLoading=false;
+  if(refresh){refresh.disabled=false;refresh.textContent='↻ Yenile';}
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{const d=document.getElementById('date');if(d)d.value=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});const mirror=document.getElementById('dateSmartMirror');if(mirror&&d)mirror.value=d.value;const desc=document.getElementById('description');if(desc)desc.addEventListener('input',sntAutoClassifySpeech);setEntryMode('smart');sntLoad('month');sntLoadMarket();setInterval(sntLoadMarket,10000);});
 
 </script>
 </body></html>

@@ -41,7 +41,7 @@
 <script>
 // GitHub Pages arayüzü -> Google Apps Script JSONP API.
 // Bu URL, kurulumdan sonra Apps Script Web App /exec adresiyle doldurulacak.
-const SNT_API_URL = 'APPS_SCRIPT_WEB_APP_EXEC_URL_BURAYA';
+const SNT_API_URL = 'https://script.google.com/macros/s/AKfycbw_TU2FxQ-lCORlaVabpxB2XAdH9RqREhBIZ1csChrqGzZihuQ7_JzV-7T7bOdKIqcBkg/exec';
 function sntJsonp(params){return new Promise((resolve,reject)=>{if(!SNT_API_URL||SNT_API_URL.indexOf('/exec')<0||SNT_API_URL.includes('BURAYA')){reject(new Error('Apps Script API adresi henüz ayarlanmamış.'));return;}const cb='sntCb_'+Date.now()+'_'+Math.random().toString(36).slice(2);const script=document.createElement('script');const timer=setTimeout(()=>{cleanup();reject(new Error('Sunucu yanıt vermedi. Apps Script dağıtım adresini kontrol et.'));},20000);function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}window[cb]=(data)=>{cleanup();if(data&&data.ok)resolve(data.data);else reject(new Error(data&&data.error||'Sunucu isteği başarısız.'));};const q=new URLSearchParams({...params,callback:cb});script.src=SNT_API_URL+'?'+q.toString();script.onerror=()=>{cleanup();reject(new Error('Apps Script API adresine erişilemedi.'));};document.head.appendChild(script);});}
 let currentType='Gelir';let sntCurrentPeriod='month';const fmt=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(n);
 function openScreen(id){const target=document.getElementById(id);if(!target)return;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});}
